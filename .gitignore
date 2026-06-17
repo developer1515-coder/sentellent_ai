@@ -1,0 +1,99 @@
+# ══════════════════════════════════════════════════════════════════
+# Chief of Staff — .gitignore
+# Covers: backend (Python/FastAPI), frontend (Vite/React), infra (Terraform)
+# ══════════════════════════════════════════════════════════════════
+
+# ── OS / Editor ───────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+*.orig
+
+# ────────────────────────────────────────────────────────────────
+# BACKEND (Python / FastAPI / Celery)
+# ────────────────────────────────────────────────────────────────
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+MANIFEST
+
+# Virtual environments
+venv/
+.venv/
+env/
+.env.local
+
+# Environment / secrets
+backend/.env
+.env
+
+# Testing
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+*.log
+
+# Alembic
+backend/alembic/versions/*.pyc
+
+# Celery
+celerybeat-schedule
+celerybeat.pid
+
+# ────────────────────────────────────────────────────────────────
+# FRONTEND (Node / Vite / React)
+# ────────────────────────────────────────────────────────────────
+
+node_modules/
+frontend/dist/
+frontend/.replit-artifact/
+
+# Vite cache
+frontend/.vite/
+*.local
+
+# TypeScript
+*.tsbuildinfo
+
+# ────────────────────────────────────────────────────────────────
+# INFRA (Terraform / AWS)
+# ────────────────────────────────────────────────────────────────
+
+# Local .terraform directories
+**/.terraform/
+.terraform.lock.hcl
+
+# Terraform state — NEVER commit
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+
+# Sensitive var files — NEVER commit
+infra/terraform.tfvars
+infra/*.auto.tfvars
+
+# Plan output
+*.tfplan
+tfplan
+
+# Override files
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Crash log
+crash.log

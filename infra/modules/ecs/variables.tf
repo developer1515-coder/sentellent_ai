@@ -1,0 +1,24 @@
+variable "name_prefix"            { type = string }
+variable "aws_region"             { type = string }
+variable "vpc_id"                 { type = string }
+variable "private_subnet_ids"     { type = list(string) }
+variable "alb_security_group_id"  { type = string }
+variable "alb_target_group_arn"   { type = string }
+variable "ecr_image_uri"          { type = string }
+variable "task_execution_role_arn" { type = string }
+variable "task_role_arn"          { type = string }
+variable "secrets_arn"            { type = string }
+variable "db_host"                { type = string }
+variable "db_name"                { type = string }
+variable "db_username"            { type = string }
+variable "redis_url"              { type = string }
+variable "app_domain"             { type = string }
+variable "environment"            { type = string }
+variable "api_cpu"                { type = number }
+variable "api_memory"             { type = number }
+variable "worker_cpu"             { type = number }
+variable "worker_memory"          { type = number }
+
+output "api_security_group_id" { value = aws_security_group.api.id }
+output "cluster_name"          { value = aws_ecs_cluster.main.name }
+output "migrate_task_definition_arn" { value = aws_ecs_task_definition.migrate.arn }

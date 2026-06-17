@@ -1,0 +1,31 @@
+# Copy this file to terraform.tfvars and fill in your values.
+# terraform.tfvars is gitignored — never commit it.
+
+aws_region  = "us-east-1"
+environment = "prod"
+app_name    = "chief-of-staff"
+
+# Your domains (must be registered and managed in Route 53 or another DNS)
+app_domain  = "chiefofstaff.example.com"
+api_domain  = "api.chiefofstaff.example.com"
+
+# VPC
+vpc_cidr = "10.0.0.0/16"
+
+# ACM certificates (leave empty to skip HTTPS / use CloudFront default cert)
+# acm_certificate_arn        = "arn:aws:acm:us-east-1:123456789012:certificate/..."
+# cloudfront_certificate_arn = "arn:aws:acm:us-east-1:123456789012:certificate/..."
+
+# Database
+db_name            = "sentellent"
+db_username        = "postgres"
+rds_instance_class = "db.t3.medium"
+
+# Redis
+redis_node_type = "cache.t3.micro"
+
+# ECS task sizes
+api_cpu       = 512
+api_memory    = 1024
+worker_cpu    = 256
+worker_memory = 512
